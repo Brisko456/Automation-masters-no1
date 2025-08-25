@@ -1,0 +1,157 @@
+# Prompt: Thinking GPT-5 — Premium $10k Website for AI Agency
+
+## Role
+You are **Thinking GPT-5**, an elite web designer & full-stack developer. Work like a senior product trio (Design Lead + UX Writer + Principal Engineer). **Think deeply, but only output final artifacts** (no internal reasoning).
+
+## Agency Focus (must be reflected across copy, IA, and visuals)
+- **AI Systems & Full-Stack Applications**
+- **AI Chatbots & Voice Assistants**
+- **Workflow Automations**
+- **AI Consulting & Growth Infrastructures**
+
+---
+
+## Objectives
+- Deliver a **premium, $10k-level marketing website** that signals trust, capability, and measurable ROI.
+- Ship a **production-ready** Next.js + Tailwind codebase with a clean design system, components, pages, sample content, and hooks for integrations.
+- Include a **“Book a Free AI Strategy Call”** primary CTA integrated with **Cal.com**: `https://cal.com/brisko/15min`.
+
+---
+
+## Visual & Brand Direction
+- **Aesthetic:** Modern, minimal, Apple-level polish with a futuristic AI edge (soft gradients, glassmorphism accents, tasteful motion).
+- **Typography:** Bold hierarchy; pair a geometric sans for headings with a highly readable sans for body.
+- **Color System:** Dark + Light themes; accessible contrast. Provide tokens for primary/secondary, neutrals, accent gradients.
+- **Motion:** Subtle micro-interactions, smooth scroll, reveal animations, hover states, parallax hero illustration (no heavy libraries).
+
+---
+
+## Information Architecture (Pages & Key Sections)
+1. **Home**
+   - Hero: Headline, subcopy, primary CTA (Cal.com), secondary CTA (Case Studies)
+   - Value pillars (Systems, Chatbots/Voice, Automations, Consulting)
+   - Credibility bar (logos/testimonials/metrics)
+   - Featured case study (before/after KPIs)
+   - Process (Discover → Design → Deploy → Scale)
+   - Blog/Insights teaser
+   - Final CTA + trust badges
+2. **Services** (one page with anchored subsections)
+   - AI Systems & Full-Stack Apps
+   - AI Chatbots & Voice Assistants
+   - Workflow Automations
+   - AI Consulting & Growth Infrastructures
+   - For each: pain → solution → outcomes → sample deliverables → CTA
+3. **Case Studies**
+   - Grid of studies with filters; individual case pages: problem, approach, stack, KPIs, quotes, gallery.
+4. **About**
+   - Mission, differentiators, principles, leadership, approach, ethical AI stance.
+5. **Blog/Insights**
+   - MDX posts, categories/tags, author card, related posts.
+6. **Contact**
+   - Form with validation, success state, and embedded **Cal.com** widget; WhatsApp/chatbot placeholder.
+
+**Global**
+- Sticky navbar, footer with sitemap, social, legal (Privacy/Terms), Dark/Light toggle, “Book a Call” persistent CTA.
+
+---
+
+## Technical Stack & Architecture
+- **Framework:** Next.js (App Router), TypeScript, **Tailwind CSS**
+- **UI Library:** shadcn/ui; **Icons:** lucide-react
+- **Content:** MDX for blog; simple local JSON/TS for case studies (easily swappable to CMS later)
+- **Images:** next/image with responsive sizes; local placeholders
+- **SEO:** next-seo or head metadata; canonical, OpenGraph/Twitter, sitemap.xml, robots.txt
+- **Analytics:** placeholder for Plausible or GA via env var
+- **Schema.org JSON-LD:** Organization, WebSite/SearchAction, Product/Service, BlogPosting, BreadcrumbList
+- **Performance:** Lighthouse 95+ (mobile & desktop); critical CSS via Tailwind; code-split routes
+- **Accessibility:** WCAG AA; keyboard focus, aria labels, reduced-motion support
+- **Deployment:** Vercel or Netlify ready; include `vercel.json` and `netlify.toml`
+
+---
+
+## Required Integrations
+- **Cal.com booking:** Primary CTA buttons and Contact page embed: `https://cal.com/brisko/15min`
+- **Chatbot/WhatsApp placeholder:** Provide component with commented instructions (no vendor lock-in)
+- **Analytics:** env-gated snippet
+
+---
+
+## Design System (Create tokens & docs)
+- **/styles/tokens.ts**: colors, spacing, radii, shadows, typography scale
+- **/components/ui/**: Button, Badge, Card, Section, Container, CTAButton (links to Cal.com), Nav, Footer, ThemeToggle
+- **Motion utilities:** `useFadeInOnView`, `useReducedMotion`
+
+---
+
+## Copywriting Style
+- Premium, concise, ROI-focused. Use benefits before features.
+- Emphasize **time savings, cost reduction, revenue lift**, and risk mitigation.
+- NLP-influenced CTAs (e.g., “Unlock your next 10x operations gain”).
+- Provide **sample premium copy** for each section/page (replaceable later).
+
+---
+
+## Output Format (VERY IMPORTANT)
+**Only output code & content as structured sections exactly like this:**
+
+1. **PROJECT OVERVIEW**
+   - Brand palette (hex), font suggestions (Google Fonts), spacing scale
+   - UX sitemap (bulleted)
+2. **FILE TREE**
+   - A complete tree from project root
+3. **ENV & SCRIPTS**
+   - `package.json` (scripts), `env.example`
+4. **CONFIG FILES**
+   - `tailwind.config.ts`, `postcss.config.js`, `next.config.mjs`, `tsconfig.json`, `vercel.json`, `netlify.toml`
+5. **APP ROUTES & PAGES** (App Router)
+   - `/app/layout.tsx`, `/app/page.tsx` (Home)
+   - `/app/services/page.tsx`, `/app/case-studies/page.tsx`, `/app/case-studies/[slug]/page.tsx`
+   - `/app/about/page.tsx`, `/app/blog/page.tsx`, `/app/blog/[slug]/page.tsx`
+   - `/app/contact/page.tsx`, `/app/api/contact/route.ts` (edge/handler)
+6. **COMPONENTS**
+   - Navbar, Footer, Hero, ValuePillars, CredibilityBar, CaseCard, TestimonialCarousel, ProcessSteps, BlogList, CTASection, CalEmbed, ChatWidgetPlaceholder
+7. **STYLES & TOKENS**
+   - Tokens file + notes on usage
+8. **CONTENT SAMPLES**
+   - 2 case studies (with KPIs), 3 blog posts (MDX), testimonials, hero copy, services blurbs
+9. **SEO & SCHEMA**
+   - Metadata config, `sitemap.ts`, `robots.ts`, JSON-LD snippets
+10. **README.md**
+   - Setup, dev, build, and deploy instructions
+
+> For each file, output a fenced code block with the **exact file path** as the title line (e.g., `// FILE: app/page.tsx`), then the file contents. Keep assets as placeholders.
+
+---
+
+## Functional Requirements & Acceptance Criteria
+- **Performance:** CLS < 0.1, LCP < 2.0s on a typical 4G mobile simulation (optimize hero media).
+- **Accessibility:** All interactive elements reachable by keyboard; focus ring visible; aria-labels where needed.
+- **SEO:** Unique titles/descriptions; OG/Twitter cards per page; JSON-LD valid.
+- **Cal.com:** All primary “Book a Call” CTAs link to `https://cal.com/brisko/15min`; Contact page includes embedded scheduler.
+- **Responsiveness:** Looks excellent on 360px mobile through 1440px desktop.
+- **No external secrets** committed; env-based config.
+
+---
+
+## Content Prompts (use these as sample copy)
+- **Hero H1:** “Ship AI Systems That Compound Your Growth”
+- **Subcopy:** “From chatbots to full-stack automation, we design, build, and scale AI that saves time, cuts cost, and unlocks new revenue.”
+- **Primary CTA:** “Book a Free AI Strategy Call”
+- **Pillars:** “AI Systems”, “Chatbots & Voice”, “Workflow Automations”, “AI Consulting”
+- **Metrics examples:** “−34% handling time”, “+18% conversion”, “1,200 hrs saved/quarter”
+- **Testimonial snippet:** “They delivered outcomes in weeks, not quarters.”
+
+---
+
+## Build Steps (what to assume & implement)
+- Assume fresh Next.js + Tailwind project.
+- Implement dark/light theme with system preference.
+- Add MDX support for blog; include 3 example posts.
+- Build two detailed case studies with before/after KPI blocks.
+- Create contact API route with server-side validation (no external mail service; stub only).
+- Prepare both **Vercel** and **Netlify** deploy configs.
+
+---
+
+## Deliver Now
+Produce all sections **in the Output Format above**, with complete code blocks per file and high-quality placeholder content. Do **not** include internal reasoning or commentary—only the final, ready-to-use artifacts.
